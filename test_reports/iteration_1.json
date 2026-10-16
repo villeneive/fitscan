@@ -1,0 +1,44 @@
+{
+  "summary": "Testes completos (backend + frontend) do FitScan. Backend: 6 testes unitários existentes + 5 novos testes de integração HTTP (incluindo chamada real ao Gemini com /tmp/prato.jpg) = 11/11 PASS. Frontend: scanner (upload, análise real ~8-15s, estados idle/ready/loading, resultado completo, botão novo scan, sem overflow horizontal em 1920/390) PASS. Receitas: fuzzy search (?q=frangu→frango), filtros por macros (kcal, prot, time, combos, impossível→no-results), ordenação (kcal-asc, prot-desc, time-asc), favoritos (localStorage fitscan:favoritos, persistência após reload, aba favoritos, estado vazio), sugestões (dropdown doce rapido com Snacks Rápidos/Doces Fit, ArrowDown+Enter) todos PASS. ÚNICO problema: Escape na busca não fecha o dropdown de sugestões porque <input type=\"search\"> limpa o valor nativamente ao Escape, disparando 'input' event que reabre o listbox com sugestões populares após debounce de 110ms.",
+  "backend_issues": {
+    "critical": [],
+    "minor": []
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {
+        "component": "Receitas - sugestões de busca",
+        "issue": "Pressionar Escape no campo de busca não fecha o dropdown de sugestões. closeList() é chamado no keydown, mas como o input é type='search', o navegador limpa o valor nativamente ao Esc, dispara 'input' event, e o debounce (110ms) chama renderSuggestions('') que reabre o listbox com sugestões populares. aria-expanded permanece 'true' e data-open='true'. Fix sugerido: no handler Escape, chamar e.preventDefault(), definir input.value explicitamente antes do próximo tick e setar uma flag para suprimir o próximo renderSuggestions; ou simplesmente alterar type para 'text'.",
+        "selector": "[data-testid=\"search-suggestions\"]",
+        "priority": "LOW"
+      }
+    ],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_scanner.py",
+    "/app/backend/tests/test_scanner_api.py",
+    "/app/test_reports/pytest/scanner_api.xml"
+  ],
+  "action_items": [
+    "LOW: Corrigir fechamento do dropdown de sugestões ao pressionar Escape (ver detalhes em frontend_issues.ui_bugs)."
+  ],
+  "critical_code_review_comments": [
+    "scanner.py bem estruturado: validação de MIME/base64/tamanho, normalização robusta de resposta do LLM, exclusão explícita de _id do Mongo em /recent (projection {_id:0}). Nenhum problema crítico.",
+    "receitas.js: o uso de <input type='search'> combinado com Escape causa reabrir o dropdown — detalhe sutil que o teste capturou. Pequena melhoria recomendada.",
+    "Frontend estático servido pelo CRA dev server: correto para esta arquitetura; páginas carregam sem precisar do bundle React."
+  ],
+  "updated_files": [
+    "/app/backend/tests/test_scanner_api.py (novo arquivo com 5 testes HTTP incluindo chamada real ao Gemini)"
+  ],
+  "success_rate": {
+    "backend": "100% (11/11 testes)",
+    "frontend": "~97% (apenas 1 caso menor: Escape não fecha dropdown)"
+  },
+  "test_credentials": "Nenhuma credencial necessária. EMERGENT_LLM_KEY já configurada no backend.",
+  "seed_data_creation": "Nenhum seed criado. /api/scan/recent inseriu 1 documento (análise real da imagem /tmp/prato.jpg).",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "11/11 backend tests passam (pytest /app/backend/tests/). Chamada real ao Gemini levou ~10-14s. Frontend static pages 100% funcionais, com único bug menor: Escape não fecha dropdown de sugestões (type='search' limpa valor nativamente). Todos filtros de macros, favoritos (localStorage 'fitscan:favoritos' = JSON array de ids r1..r8), ordenação CSS order, fuzzy search com '(corrigido de …)' funcionam. Imagem de teste em /tmp/prato.jpg usada com sucesso."
+}

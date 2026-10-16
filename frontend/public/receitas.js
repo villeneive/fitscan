@@ -333,13 +333,19 @@
 
   /* ---------- Eventos ---------- */
   let timer;
+  let suppressSuggest = false; /* Escape em input[type=search] limpa o campo e dispara 'input' */
   input.addEventListener("input", () => {
     clearTimeout(timer);
-    timer = setTimeout(() => { renderSuggestions(input.value); applySearch(input.value); }, 110);
+    timer = setTimeout(() => {
+      if (!suppressSuggest) renderSuggestions(input.value);
+      suppressSuggest = false;
+      applySearch(input.value);
+    }, 110);
   });
   input.addEventListener("focus", () => renderSuggestions(input.value));
   input.addEventListener("keydown", (e) => {
     const open = listbox.dataset.open === "true";
+    suppressSuggest = e.key === "Escape";
     if (e.key === "ArrowDown") { e.preventDefault(); if (!open) renderSuggestions(input.value); setActive(Math.min(active + 1, items.length - 1)); }
     else if (e.key === "ArrowUp") { e.preventDefault(); setActive(Math.max(active - 1, -1)); }
     else if (e.key === "Escape") closeList();

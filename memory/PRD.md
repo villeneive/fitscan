@@ -44,6 +44,16 @@ skip-link, aria-current, aria-live no status do filtro, roles/labels, foco visí
 - Resultados: cards filtrados (`.is-hidden`) e ordenados por relevância (`order`), status "N receitas encontradas para “x” (corrigido de “y”)" + botão Limpar, bloco "Nenhuma receita encontrada". Funciona em conjunto com o filtro de categoria (interseção). Submit corrige o termo no campo e rola até #receitas; escolher receita rola até o card e destaca.
 - CSS: `.hero-actions` com z-index para o dropdown sobrepor os chips; hero sem `overflow: clip`.
 
+## Implementado (2026-10-16) — Scanner com IA, filtros por macros e favoritos
+- **Backend** `/app/backend/scanner.py` (router incluído em server.py): `POST /api/scan` {image_base64, mime_type} → Gemini `gemini-2.5-flash` via emergentintegrations (EMERGENT_LLM_KEY em backend/.env) → JSON validado (ScanResult: dish_name, confidence, portion, calories, protein/carbs/fat/fiber, items, fit_score 0–10, tags, tips, search_terms). Validações: mime (jpeg/png/webp) 400, base64 400, >6 MB 413, falha do modelo 502. Resultado salvo em Mongo `scans` (sem a imagem). `GET /api/scan/recent`. Testes: `/app/backend/tests/test_scanner.py` + `test_scanner_api.py`.
+- **index.html (Scanner)** estático + `scanner.css` + `scanner.js`: dropzone (clique/câmera/arrastar/colar), redimensiona para 1280px JPEG no canvas, preview com moldura de scan e status animado, resultado com cards de macros, barras proporcionais, anel SVG da nota fit, alimentos, tags, dicas, link "Ver receitas parecidas" → `receitas.html?q=<termo>`, erro inline, "Analisar outro prato". Nav com link ativo.
+- **React desativado nas páginas estáticas**: `src/index.js` só importa `bootstrap.js` (React + index.css) via import dinâmico quando existe `#root` — evita o CSS do shadcn sobrescrever `--accent` etc. Template `public/index.html` exige restart do frontend para ser relido.
+- **Receitas — filtros por macros/tempo + ordenação**: barra "refine" com chips (Calorias até 200/300/450 · Proteína +10/+25/+40 g · Tempo até 5/15/30 min; um por grupo, clique repetido desmarca) e select Ordenar (relevância, menos calorias, mais proteína, mais rápidas). Cards ganharam `data-time` e chip "⏱ N min". Status unificado em JS ("N receitas encontradas … · até 200 kcal · +25 g …", botão Limpar filtros) e estado vazio contextual.
+- **Favoritos locais**: coração em cada card (`.fav-btn`, aria-pressed), localStorage `fitscan:favoritos`, aba "Minhas receitas" (rádio `f-fav` + CSS `.is-fav`) com contador, estado vazio explicativo. Persistem após reload.
+- Busca: lê `?q=` na URL; corrigido Escape reabrindo sugestões.
+- Teste E2E (testing agent, iteration_1): 11/11 backend, todos os fluxos frontend OK.
+
 ## Backlog (não pedido / próximo)
-- Página index.html (Scanner com IA) no mesmo design system.
+- Histórico "Últimos scans" na página do Scanner (endpoint GET /api/scan/recent já existe).
+- Compartilhar receita/resultado por link.
 - placeholders do rodapé ([Seu Nome], [Instituição]) a preencher pelo usuário.
