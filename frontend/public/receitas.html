@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FitScan — Guia de Receitas Fitness Gratuitas</title>
+  <meta name="description" content="Guia gratuito de receitas fitness para quem treina com orçamento apertado: hiperproteicas, baixo carbo, snacks rápidos e doces fit. Sem cadastro.">
+  <meta name="theme-color" content="#0076FF">
+  <meta property="og:title" content="FitScan — Guia de Receitas Fitness Gratuitas">
+  <meta property="og:description" content="Comida fitness de verdade, sem pesar no bolso. Receitas hiperproteicas, low carb e snacks rápidos — 100% gratuito.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Orbitron:wght@700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="receitas.css">
+</head>
+<body id="top">
+
+  <a class="skip-link" href="#conteudo" data-testid="skip-link">Pular para o conteúdo</a>
+
+  <!-- ===== Cabeçalho ===== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo" data-testid="logo-link">Fit<span class="logo-scan">Scan</span></a>
+
+      <input type="checkbox" id="nav-toggle" class="sr-only" aria-label="Abrir menu de navegação" aria-controls="menu-principal">
+      <label class="nav-toggle-label" for="nav-toggle" data-testid="nav-toggle">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="sr-only">Abrir menu</span>
+      </label>
+
+      <nav class="site-nav" id="menu-principal" aria-label="Navegação principal">
+        <ul>
+          <li><a href="index.html" data-testid="nav-link-scanner">Scanner com IA</a></li>
+          <li><a href="receitas.html" aria-current="page" data-testid="nav-link-receitas">Guia de Receitas</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+
+    <!-- ===== Banner de destaque ===== -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow fade-up">Guia 100% gratuito • Sem cadastro</p>
+
+          <h1 id="hero-title" class="hero-title" data-testid="hero-title">
+            <span class="reveal"><span class="delay-1">Comida fitness</span></span>
+            <span class="reveal"><span class="delay-2"><span class="accent">de verdade</span>,</span></span>
+            <span class="reveal"><span class="delay-3">sem pesar no bolso.</span></span>
+          </h1>
+
+          <p class="hero-sub fade-up delay-4">
+            O FitScan reuniu receitas hiperproteicas, low carb e snacks rápidos pensados
+            para quem treina com orçamento de estudante: filtre por objetivo, abra a
+            receita e cozinhe hoje mesmo — tudo de graça, direto do navegador.
+          </p>
+
+          <div class="hero-actions fade-up delay-5">
+            <form class="search-form" role="search" action="#" method="get" data-testid="hero-search-form">
+              <label class="sr-only" for="busca">Buscar receitas por ingrediente ou nome</label>
+              <input type="search" id="busca" name="q" placeholder="Busque: frango, aveia, mug cake…" data-testid="hero-search-input">
+              <button type="submit" class="search-btn" aria-label="Buscar" data-testid="hero-search-submit">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+                  <circle cx="11" cy="11" r="7"></circle>
+                  <path d="m20 20-3.8-3.8"></path>
+                </svg>
+              </button>
+            </form>
+            <a class="link-arrow" href="#receitas" data-testid="hero-cta-anchor">Explorar receitas <span class="arrow">↓</span></a>
+          </div>
+
+          <ul class="trust fade-up delay-6">
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0076FF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5.5 5.5L20 6.5"></path></svg>
+              Receitas gratuitas para sempre
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0076FF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5.5 5.5L20 6.5"></path></svg>
+              Sem cadastro e sem e-mail
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0076FF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5.5 5.5L20 6.5"></path></svg>
+              Feito para quem treina
+            </li>
+          </ul>
+        </div>
+
+        <div class="hero-visual fade-up delay-6">
+          <figure class="scan-card">
+            <div class="scan-frame">
+              <img src="https://images.unsplash.com/photo-1668665771757-4d42737d295a?crop=entropy&amp;cs=srgb&amp;fm=jpg&amp;q=85" alt="Tigela de frango grelhado com legumes coloridos" width="800" height="600">
+              <span class="tag-week">Receita da semana</span>
+              <i class="c1" aria-hidden="true"></i>
+              <i class="c2" aria-hidden="true"></i>
+              <i class="c3" aria-hidden="true"></i>
+              <i class="c4" aria-hidden="true"></i>
+              <span class="scan-line" aria-hidden="true"></span>
+            </div>
+            <span class="chip-float chip-a" aria-hidden="true">🔥 <strong>420</strong> kcal</span>
+            <span class="chip-float chip-b" aria-hidden="true">💪 <strong>42</strong> g de proteína</span>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Marquee editorial ===== -->
+    <div class="marquee-wrap" aria-hidden="true">
+      <div class="marquee-band">
+      <div class="marquee-track">
+        <ul class="marquee-list">
+          <li>Hiperproteicas</li>
+          <li>Baixo Carbo</li>
+          <li>Snacks Rápidos</li>
+          <li>Doces Fit</li>
+          <li>100% Gratuito</li>
+          <li>Sem Cadastro</li>
+          <li>Feito para quem treina</li>
+        </ul>
+        <ul class="marquee-list">
+          <li>Hiperproteicas</li>
+          <li>Baixo Carbo</li>
+          <li>Snacks Rápidos</li>
+          <li>Doces Fit</li>
+          <li>100% Gratuito</li>
+          <li>Sem Cadastro</li>
+          <li>Feito para quem treina</li>
+        </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== Guia de receitas ===== -->
+    <section class="recipes" id="receitas" aria-labelledby="receitas-titulo">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="kicker">Menu do dia</p>
+            <h2 id="receitas-titulo" class="section-title">Escolha sua próxima refeição</h2>
+            <p class="section-sub">Filtre por objetivo, abra a receita e veja ingredientes, preparo e macros — sem sair da página.</p>
+          </div>
+          <p class="count-chip"><strong>8</strong> receitas • sempre grátis</p>
+        </div>
+      </div>
+
+      <div class="container">
+        <!-- Radios ocultos que controlam o filtro (CSS puro, sem script) -->
+        <input class="filter-input" type="radio" name="filtro" id="f-todas" checked>
+        <input class="filter-input" type="radio" name="filtro" id="f-hiper">
+        <input class="filter-input" type="radio" name="filtro" id="f-carbo">
+        <input class="filter-input" type="radio" name="filtro" id="f-snack">
+        <input class="filter-input" type="radio" name="filtro" id="f-doce">
+
+        <div class="filter-bar" role="group" aria-label="Filtrar receitas por categoria">
+          <label class="filter-pill" for="f-todas" data-testid="filter-todas">Todas</label>
+          <label class="filter-pill" for="f-hiper" data-testid="filter-hiperproteicas">Hiperproteicas</label>
+          <label class="filter-pill" for="f-carbo" data-testid="filter-baixo-carbo">Baixo Carbo</label>
+          <label class="filter-pill" for="f-snack" data-testid="filter-snacks">Snacks Rápidos</label>
+          <label class="filter-pill" for="f-doce" data-testid="filter-doces">Doces Fit</label>
+        </div>
+
+        <p class="filter-status" aria-live="polite" data-testid="filter-status">
+          <span class="s s-todas">Mostrando todas as 8 receitas gratuitas.</span>
+          <span class="s s-hiper">Mostrando 2 receitas hiperproteicas.</span>
+          <span class="s s-carbo">Mostrando 2 receitas baixo carbo.</span>
+          <span class="s s-snack">Mostrando 2 snacks rápidos.</span>
+          <span class="s s-doce">Mostrando 2 doces fit.</span>
+        </p>
+
+        <div class="grid" data-testid="recipes-grid">
+
+          <!-- Card 1 -->
+          <article class="card" data-cat="hiper" data-testid="recipe-card-1" aria-labelledby="r1-titulo">
+            <div class="card-media">
+              <img src="https://images.unsplash.com/photo-1579619002916-88cd4c81a70c?crop=entropy&amp;cs=srgb&amp;fm=jpg&amp;q=85" alt="Tigela com frango grelhado, arroz e folhas verdes" loading="lazy" width="800" height="600">
+              <span class="badge">Hiperproteica</span>
+              <span class="tag-popular">★ Mais buscada</span>
+            </div>
+            <div class="card-body">
+              <h3 id="r1-titulo" class="card-title">Frango cremoso com arroz integral</h3>
+              <p class="card-desc">Peito grelhado em molho cremoso de iogurte com arroz integral: almoço pós-treino pronto em 25 minutos.</p>
+              <ul class="macros" aria-label="Macronutrientes">
+                <li class="macro"><span aria-hidden="true">🔥</span><strong>420</strong> kcal</li>
+                <li class="macro"><span aria-hidden="true">💪</span><strong>42</strong> g de proteína</li>
+              </ul>
+              <details class="card-more" data-testid="recipe-details-1">
+                <summary>Ver receita
+                  <svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+                </summary>
+                <div class="more-body">
+                  <h4>Ingredientes</h4>
+                  <ul>
+                    <li>150 g de peito de frango</li>
+                    <li>3 colheres de iogurte natural desnatado</li>
+                    <li>1 dente de alho e sal a gosto</li>
+                    <li>4 colheres de arroz integral cozido</li>
+                    <li>Brócolis no vapor</li>
+                  </ul>
+                  <h4>Preparo</h4>
+                  <ol>
+                    <li>Tempere e grelhe o frango 6 minutos de cada lado.</li>
+                    <li>Misture o iogurte com o alho e finalize o molho em fogo baixo.</li>
+                    <li>Sirva com o arroz e o brócolis.</li>
+                  </ol>
+                </div>
+              </details>
+            </div>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="card" data-cat="hiper" data-testid="recipe-card-2" aria-labelledby="r2-titulo">
+            <div class="card-media">
+              <img src="https://images.unsplash.com/photo-1677844592730-ce9c936d8f1a?crop=entropy&amp;cs=srgb&amp;fm=jpg&amp;q=85" alt="Omelete com folhas verdes em prato branco" loading="lazy" width="800" height="600">
+              <span class="badge">Hiperproteica</span>
+            </div>
+            <div class="card-body">
+              <h3 id="r2-titulo" class="card-title">Omelete proteico de forno</h3>
+              <p class="card-desc">Três claras, um ovo inteiro e espinafre assados até dourar: jantar barato, rápido e cheio de proteína.</p>
+              <ul class="macros" aria-label="Macronutrientes">
+                <li class="macro"><span aria-hidden="true">🔥</span><strong>310</strong> kcal</li>
+                <li class="macro"><span aria-hidden="true">💪</span><strong>30</strong> g de proteína</li>
+              </ul>
+              <details class="card-more" data-testid="recipe-details-2">
+                <summary>Ver receita
+                  <svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+                </summary>
+                <div class="more-body">
+                  <h4>Ingredientes</h4>
+                  <ul>
+                    <li>3 claras e 1 ovo inteiro</li>
+                    <li>Punhado de espinafre picado</li>
+                    <li>Meio tomate em cubos</li>
+                    <li>2 colheres de queijo minas light</li>
+                  </ul>
+                  <h4>Preparo</h4>
+                  <ol>
+                    <li>Bata os ovos e misture os recheios.</li>
+                    <li>Asse a 180 °C por 12 minutos, até dourar.</li>
+                  </ol>
+                </div>
+              </details>
+            </div>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="card" data-cat="carbo" data-testid="recipe-card-3" aria-labelledby="r3-titulo">
+            <div class="card-media">
+              <img src="https://images.unsplash.com/photo-1632370360608-6d7f2a012dc7?crop=entropy&amp;cs=srgb&amp;fm=jpg&amp;q=85" alt="Salada de abobrinha, espinafre e queijo" loading="lazy" width="800" height="600">
+              <span class="badge">Baixo Carbo</span>
+            </div>
+            <div class="card-body">
+              <h3 id="r3-titulo" class="card-title">Salada morna de abobrinha</h3>
+              <p class="card-desc">Abobrinha salteada com carne moída magra e azeite: sacia sem estourar o carboidrato do dia.</p>
+              <ul class="macros" aria-label="Macronutrientes">
+                <li class="macro"><span aria-hidden="true">🔥</span><strong>350</strong> kcal</li>
+                <li class="macro"><span aria-hidden="true">💪</span><strong>27</strong> g de proteína</li>
+              </ul>
+              <details class="card-more" data-testid="recipe-details-3">
+                <summary>Ver receita
+                  <svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+                </summary>
+                <div class="more-body">
+                  <h4>Ingredientes</h4>
+                  <ul>
+                    <li>1 abobrinha em tiras</li>
+                    <li>120 g de carne moída (patinho)</li>
+                    <li>1 colher de azeite</li>
+                    <li>Sal, alho e pimenta a gosto</li>
+                  </ul>
+                  <h4>Preparo</h4>
+                  <ol>
+                    <li>Doure a carne moída em fogo alto e reserve.</li>
+                    <li>Salteie a abobrinha rapidamente e junte a carne.</li>
+                    <li>Finalize com azeite e pimenta.</li>
+                  </ol>
+                </div>
+              </details>
+            </div>
+          </article>
+
+          <!-- Card 4 -->
+          <article class="card" data-cat="carbo" data-testid="recipe-card-4" aria-labelledby="r4-titulo">
+            <div class="card-media">
+              <img src="https://images.unsplash.com/photo-1666819615040-eff5e52c778a?crop=entropy&amp;cs=srgb&amp;fm=jpg&amp;q=85" alt="Wraps com recheio de atum e folhas de alface" loading="lazy" width="800" height="600">
+              <span class="badge">Baixo Carbo</span>
+            </div>
+            <div class="card-body">
+              <h3 id="r4-titulo" class="card-title">Wrap de alface com atum</h3>
+              <p class="card-desc">Folhas de alface no lugar do pão, atum com cenoura e limão: lanche leve que sobrevive na marmita.</p>
+              <ul class="macros" aria-label="Macronutrientes">
+                <li class="macro"><span aria-hidden="true">🔥</span><strong>240</strong> kcal</li>
+                <li class="macro"><span aria-hidden="true">💪</span><strong>24</strong> g de proteína</li>
+              </ul>
+              <details class="card-more" data-testid="recipe-details-4">
+                <summary>Ver receita
+                  <svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+                </summary>
+                <div class="more-body">
+                  <h4>Ingredientes</h4>
+                  <ul>
+                    <li>1 lata de atum em água</li>
+                    <li>Folhas grandes de alface</li>
+                    <li>Meia cenoura ralada</li>
+                    <li>Limão e sal a gosto</li>
+                  </ul>
+                  <h4>Preparo</h4>
+                  <ol>
+                    <li>Misture o atum com a cenoura e o limão.</li>
+                    <li>Recheie as folhas e enrole como wraps.</li>
+                  </ol>
+                </div>
+              </details>
+            </div>
+          </article>
+
+          <!-- Card 5 -->
+          <article class="card" data-cat="snack" data-testid="recipe-card-5" aria-labelledby="r5-titulo">
+            <div class="card-media">
+              <img src="https://images.pexels.com/photos/7936712/pexels-photo-7936712.jpeg?auto=compress&amp;cs=tinysrgb&amp;dpr=2&amp;h=650&amp;w=940" alt="Banana em rodelas sendo preparada com pasta de amendoim" loading="lazy" width="800" height="600">
+              <span class="badge">Snack Rápido</span>
+            </div>
+            <div class="card-body">
+              <h3 id="r5-titulo" class="card-title">Banana com pasta de amendoim</h3>
+              <p class="card-desc">Dois minutos de preparo e energia de verdade antes do treino, com o que já tem em casa.</p>
+              <ul class="macros" aria-label="Macronutrientes">
+                <li class="macro"><span aria-hidden="true">🔥</span><strong>190</strong> kcal</li>
+                <li class="macro"><span aria-hidden="true">💪</span><strong>6</strong> g de proteína</li>
+              </ul>
+              <details class="card-more" data-testid="recipe-details-5">
+                <summary>Ver receita
+                  <svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+                </summary>
+                <div class="more-body">
+                  <h4>Ingredientes</h4>
+                  <ul>
+                    <li>1 banana média</li>
+                    <li>1 colher de pasta de amendoim</li>
+                    <li>Canela a gosto</li>
+                  </ul>
+                  <h4>Preparo</h4>
+                  <ol>
+                    <li>Corte a banana em rodelas.</li>
+                    <li>Sirva com a pasta por cima e canela polvilhada.</li>
+                  </ol>
+                </div>
+              </details>
+            </div>
+          </article>
+
+          <!-- Card 6 -->
+          <article class="card" data-cat="snack" data-testid="recipe-card-6" aria-labelledby="r6-titulo">
+            <div class="card-media">
+              <img src="https://images.unsplash.com/photo-1552320764-9fc870798a3f?crop=entropy&amp;cs=srgb&amp;fm=jpg&amp;q=85" alt="Copinho de iogurte com granola e frutas" loading="lazy" width="800" height="600">
+              <span class="badge">Snack Rápido</span>
+            </div>
+            <div class="card-body">
+              <h3 id="r6-titulo" class="card-title">Copinho de iogurte com aveia</h3>
+              <p class="card-desc">Iogurte natural, aveia e um fio de mel montados direto no copo: doce que sustenta a tarde.</p>
+              <ul class="macros" aria-label="Macronutrientes">
+                <li class="macro"><span aria-hidden="true">🔥</span><strong>160</strong> kcal</li>
+                <li class="macro"><span aria-hidden="true">💪</span><strong>12</strong> g de proteína</li>
+              </ul>
+              <details class="card-more" data-testid="recipe-details-6">
+                <summary>Ver receita
+                  <svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+                </summary>
+                <div class="more-body">
+                  <h4>Ingredientes</h4>
+                  <ul>
+                    <li>1 copo de iogurte natural</li>
+                    <li>2 colheres de aveia em flocos</li>
+                    <li>1 fio de mel</li>
+                  </ul>
+                  <h4>Preparo</h4>
+                  <ol>
+                    <li>Monte em camadas: iogurte, aveia e mel.</li>
+                    <li>Deixe na geladeira 10 minutos antes de comer.</li>
+                  </ol>
+                </div>
+              </details>
+            </div>
+          </article>
+
+          <!-- Card 7 -->
+          <article class="card" data-cat="doce" data-testid="recipe-card-7" aria-labelledby="r7-titulo">
+            <div class="card-media">
+              <img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?crop=entropy&amp;cs=srgb&amp;fm=jpg&amp;q=85" alt="Brownie de chocolate sendo finalizado com calda" loading="lazy" width="800" height="600">
+              <span class="badge">Doce Fit</span>
+            </div>
+            <div class="card-body">
+              <h3 id="r7-titulo" class="card-title">Brownie fit de banana com cacau</h3>
+              <p class="card-desc">Sem açúcar refinado e sem farinha: só banana, cacau e aveia em 20 minutos de forno.</p>
+              <ul class="macros" aria-label="Macronutrientes">
+                <li class="macro"><span aria-hidden="true">🔥</span><strong>150</strong> kcal</li>
+                <li class="macro"><span aria-hidden="true">💪</span><strong>5</strong> g de proteína</li>
+              </ul>
+              <details class="card-more" data-testid="recipe-details-7">
+                <summary>Ver receita
+                  <svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+                </summary>
+                <div class="more-body">
+                  <h4>Ingredientes</h4>
+                  <ul>
+                    <li>2 bananas maduras amassadas</li>
+                    <li>3 colheres de cacau em pó</li>
+                    <li>2 colheres de aveia em flocos</li>
+                  </ul>
+                  <h4>Preparo</h4>
+                  <ol>
+                    <li>Misture tudo até virar uma massa homogênea.</li>
+                    <li>Asse a 180 °C por 20 minutos.</li>
+                  </ol>
+                </div>
+              </details>
+            </div>
+          </article>
+
+          <!-- Card 8 -->
+          <article class="card" data-cat="doce" data-testid="recipe-card-8" aria-labelledby="r8-titulo">
+            <div class="card-media">
+              <img src="https://images.unsplash.com/photo-1550502385-569f695037c5?crop=entropy&amp;cs=srgb&amp;fm=jpg&amp;q=85" alt="Bolo de caneca de chocolate ao lado de uma caneca" loading="lazy" width="800" height="600">
+              <span class="badge">Doce Fit</span>
+            </div>
+            <div class="card-body">
+              <h3 id="r8-titulo" class="card-title">Mug cake de micro-ondas</h3>
+              <p class="card-desc">Bolo de caneca com ovo, aveia e cacau pronto em 90 segundos: sobremesa fit de emergência.</p>
+              <ul class="macros" aria-label="Macronutrientes">
+                <li class="macro"><span aria-hidden="true">🔥</span><strong>210</strong> kcal</li>
+                <li class="macro"><span aria-hidden="true">💪</span><strong>9</strong> g de proteína</li>
+              </ul>
+              <details class="card-more" data-testid="recipe-details-8">
+                <summary>Ver receita
+                  <svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+                </summary>
+                <div class="more-body">
+                  <h4>Ingredientes</h4>
+                  <ul>
+                    <li>1 ovo</li>
+                    <li>2 colheres de aveia em flocos</li>
+                    <li>1 colher de cacau em pó</li>
+                  </ul>
+                  <h4>Preparo</h4>
+                  <ol>
+                    <li>Misture os ingredientes na caneca.</li>
+                    <li>Micro-ondas por 90 segundos e espere 1 minuto.</li>
+                  </ol>
+                </div>
+              </details>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Rodapé ===== -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo" data-testid="footer-logo-link">Fit<span class="logo-scan">Scan</span></a>
+        <p class="footer-about">Guia gratuito de receitas fitness criado para tornar a alimentação de quem treina mais acessível, econômica e possível no dia a dia.</p>
+        <p class="autoral">Projeto acadêmico desenvolvido por [Seu Nome] — [Instituição de ensino].</p>
+      </div>
+
+      <nav class="footer-col" aria-label="Links rápidos do rodapé">
+        <h3>Navegação</h3>
+        <ul class="footer-links">
+          <li><a href="index.html" data-testid="footer-link-scanner">Scanner com IA</a></li>
+          <li><a href="receitas.html" data-testid="footer-link-receitas">Guia de Receitas</a></li>
+          <li><a href="#receitas" data-testid="footer-link-explorar">Explorar receitas</a></li>
+          <li><a href="#top" data-testid="footer-link-topo">Voltar ao topo</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer-col">
+        <h3>Nosso propósito</h3>
+        <p>Acreditamos que comer bem não deveria ser privilégio. Por isso, o FitScan é e sempre será um guia 100% gratuito para a comunidade fitness.</p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <p>© 2026 FitScan — Projeto acadêmico, sem fins lucrativos.</p>
+        <a class="to-top" href="#top" data-testid="to-top-link">Voltar ao topo ↑</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
