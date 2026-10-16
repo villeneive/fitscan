@@ -156,6 +156,7 @@
         <input class="filter-input" type="radio" name="filtro" id="f-carbo">
         <input class="filter-input" type="radio" name="filtro" id="f-snack">
         <input class="filter-input" type="radio" name="filtro" id="f-doce">
+        <input class="filter-input" type="radio" name="filtro" id="f-fav">
 
         <div class="filter-bar" role="group" aria-label="Filtrar receitas por categoria">
           <label class="filter-pill" for="f-todas" data-testid="filter-todas">Todas</label>
@@ -163,6 +164,40 @@
           <label class="filter-pill" for="f-carbo" data-testid="filter-baixo-carbo">Baixo Carbo</label>
           <label class="filter-pill" for="f-snack" data-testid="filter-snacks">Snacks Rápidos</label>
           <label class="filter-pill" for="f-doce" data-testid="filter-doces">Doces Fit</label>
+          <label class="filter-pill filter-pill-fav" for="f-fav" data-testid="filter-favoritos">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.2 3 4.5 6.7 4.5c2 0 3.6 1.1 4.6 2.6a5.4 5.4 0 0 1 4.6-2.6c3.7 0 5.8 3.7 4.3 7.2C19.5 16.4 12 21 12 21z"/></svg>
+            Minhas receitas <span class="pill-count" data-testid="fav-count" hidden>0</span>
+          </label>
+        </div>
+
+        <div class="refine" data-testid="refine-bar">
+          <div class="refine-group" role="group" aria-label="Limite de calorias">
+            <span class="refine-label">Calorias</span>
+            <button type="button" class="refine-chip" data-filter="kcal" data-value="200" aria-pressed="false" data-testid="refine-kcal-200">Até 200 kcal</button>
+            <button type="button" class="refine-chip" data-filter="kcal" data-value="300" aria-pressed="false" data-testid="refine-kcal-300">Até 300 kcal</button>
+            <button type="button" class="refine-chip" data-filter="kcal" data-value="450" aria-pressed="false" data-testid="refine-kcal-450">Até 450 kcal</button>
+          </div>
+          <div class="refine-group" role="group" aria-label="Mínimo de proteína">
+            <span class="refine-label">Proteína</span>
+            <button type="button" class="refine-chip" data-filter="prot" data-value="10" aria-pressed="false" data-testid="refine-prot-10">+10 g</button>
+            <button type="button" class="refine-chip" data-filter="prot" data-value="25" aria-pressed="false" data-testid="refine-prot-25">+25 g</button>
+            <button type="button" class="refine-chip" data-filter="prot" data-value="40" aria-pressed="false" data-testid="refine-prot-40">+40 g</button>
+          </div>
+          <div class="refine-group" role="group" aria-label="Tempo de preparo">
+            <span class="refine-label">Tempo</span>
+            <button type="button" class="refine-chip" data-filter="time" data-value="5" aria-pressed="false" data-testid="refine-time-5">Até 5 min</button>
+            <button type="button" class="refine-chip" data-filter="time" data-value="15" aria-pressed="false" data-testid="refine-time-15">Até 15 min</button>
+            <button type="button" class="refine-chip" data-filter="time" data-value="30" aria-pressed="false" data-testid="refine-time-30">Até 30 min</button>
+          </div>
+          <label class="refine-sort">
+            <span class="refine-label">Ordenar</span>
+            <select id="ordenar" data-testid="sort-select">
+              <option value="relevance">Relevância</option>
+              <option value="kcal-asc">Menos calorias</option>
+              <option value="prot-desc">Mais proteína</option>
+              <option value="time-asc">Mais rápidas</option>
+            </select>
+          </label>
         </div>
 
         <p class="filter-status" aria-live="polite" data-testid="filter-status">
@@ -177,11 +212,14 @@
         <div class="grid" data-testid="recipes-grid">
 
           <!-- Card 1 -->
-          <article class="card" data-cat="hiper" data-tags="almoço marmita pós-treino jantar iogurte brócolis galinha peito proteína massa muscular hipertrofia" data-testid="recipe-card-1" aria-labelledby="r1-titulo">
+          <article class="card" data-cat="hiper" data-tags="almoço marmita pós-treino jantar iogurte brócolis galinha peito proteína massa muscular hipertrofia" data-id="r1" data-time="25" data-testid="recipe-card-1" aria-labelledby="r1-titulo">
             <div class="card-media">
               <img src="https://images.unsplash.com/photo-1579619002916-88cd4c81a70c?crop=entropy&amp;cs=srgb&amp;fm=jpg&amp;q=85" alt="Tigela com frango grelhado, arroz e folhas verdes" loading="lazy" width="800" height="600">
               <span class="badge">Hiperproteica</span>
               <span class="tag-popular">★ Mais buscada</span>
+              <button type="button" class="fav-btn" aria-pressed="false" aria-label="Salvar nos favoritos" data-testid="fav-btn-1">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.2 3 4.5 6.7 4.5c2 0 3.6 1.1 4.6 2.6a5.4 5.4 0 0 1 4.6-2.6c3.7 0 5.8 3.7 4.3 7.2C19.5 16.4 12 21 12 21z"/></svg>
+              </button>
             </div>
             <div class="card-body">
               <h3 id="r1-titulo" class="card-title">Frango cremoso com arroz integral</h3>
@@ -189,6 +227,7 @@
               <ul class="macros" aria-label="Macronutrientes">
                 <li class="macro"><span aria-hidden="true">🔥</span><strong>420</strong> kcal</li>
                 <li class="macro"><span aria-hidden="true">💪</span><strong>42</strong> g de proteína</li>
+                <li class="macro"><span aria-hidden="true">⏱</span><strong>25</strong> min</li>
               </ul>
               <details class="card-more" data-testid="recipe-details-1">
                 <summary>Ver receita
@@ -215,10 +254,13 @@
           </article>
 
           <!-- Card 2 -->
-          <article class="card" data-cat="hiper" data-tags="omelete ovos clara jantar café da manhã barato forno espinafre queijo proteína massa muscular hipertrofia" data-testid="recipe-card-2" aria-labelledby="r2-titulo">
+          <article class="card" data-cat="hiper" data-tags="omelete ovos clara jantar café da manhã barato forno espinafre queijo proteína massa muscular hipertrofia" data-id="r2" data-time="15" data-testid="recipe-card-2" aria-labelledby="r2-titulo">
             <div class="card-media">
               <img src="https://images.unsplash.com/photo-1677844592730-ce9c936d8f1a?crop=entropy&amp;cs=srgb&amp;fm=jpg&amp;q=85" alt="Omelete com folhas verdes em prato branco" loading="lazy" width="800" height="600">
               <span class="badge">Hiperproteica</span>
+              <button type="button" class="fav-btn" aria-pressed="false" aria-label="Salvar nos favoritos" data-testid="fav-btn-2">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.2 3 4.5 6.7 4.5c2 0 3.6 1.1 4.6 2.6a5.4 5.4 0 0 1 4.6-2.6c3.7 0 5.8 3.7 4.3 7.2C19.5 16.4 12 21 12 21z"/></svg>
+              </button>
             </div>
             <div class="card-body">
               <h3 id="r2-titulo" class="card-title">Omelete proteico de forno</h3>
@@ -226,6 +268,7 @@
               <ul class="macros" aria-label="Macronutrientes">
                 <li class="macro"><span aria-hidden="true">🔥</span><strong>310</strong> kcal</li>
                 <li class="macro"><span aria-hidden="true">💪</span><strong>30</strong> g de proteína</li>
+                <li class="macro"><span aria-hidden="true">⏱</span><strong>15</strong> min</li>
               </ul>
               <details class="card-more" data-testid="recipe-details-2">
                 <summary>Ver receita
@@ -250,10 +293,13 @@
           </article>
 
           <!-- Card 3 -->
-          <article class="card" data-cat="carbo" data-tags="salada legumes vegetais carne moída patinho jantar leve low carb lowcarb emagrecer dieta keto cetogênica" data-testid="recipe-card-3" aria-labelledby="r3-titulo">
+          <article class="card" data-cat="carbo" data-tags="salada legumes vegetais carne moída patinho jantar leve low carb lowcarb emagrecer dieta keto cetogênica" data-id="r3" data-time="15" data-testid="recipe-card-3" aria-labelledby="r3-titulo">
             <div class="card-media">
               <img src="https://images.unsplash.com/photo-1632370360608-6d7f2a012dc7?crop=entropy&amp;cs=srgb&amp;fm=jpg&amp;q=85" alt="Salada de abobrinha, espinafre e queijo" loading="lazy" width="800" height="600">
               <span class="badge">Baixo Carbo</span>
+              <button type="button" class="fav-btn" aria-pressed="false" aria-label="Salvar nos favoritos" data-testid="fav-btn-3">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.2 3 4.5 6.7 4.5c2 0 3.6 1.1 4.6 2.6a5.4 5.4 0 0 1 4.6-2.6c3.7 0 5.8 3.7 4.3 7.2C19.5 16.4 12 21 12 21z"/></svg>
+              </button>
             </div>
             <div class="card-body">
               <h3 id="r3-titulo" class="card-title">Salada morna de abobrinha</h3>
@@ -261,6 +307,7 @@
               <ul class="macros" aria-label="Macronutrientes">
                 <li class="macro"><span aria-hidden="true">🔥</span><strong>350</strong> kcal</li>
                 <li class="macro"><span aria-hidden="true">💪</span><strong>27</strong> g de proteína</li>
+                <li class="macro"><span aria-hidden="true">⏱</span><strong>15</strong> min</li>
               </ul>
               <details class="card-more" data-testid="recipe-details-3">
                 <summary>Ver receita
@@ -286,10 +333,13 @@
           </article>
 
           <!-- Card 4 -->
-          <article class="card" data-cat="carbo" data-tags="wrap sanduíche peixe atum lanche marmita leve low carb lowcarb emagrecer dieta sem pão" data-testid="recipe-card-4" aria-labelledby="r4-titulo">
+          <article class="card" data-cat="carbo" data-tags="wrap sanduíche peixe atum lanche marmita leve low carb lowcarb emagrecer dieta sem pão" data-id="r4" data-time="10" data-testid="recipe-card-4" aria-labelledby="r4-titulo">
             <div class="card-media">
               <img src="https://images.unsplash.com/photo-1666819615040-eff5e52c778a?crop=entropy&amp;cs=srgb&amp;fm=jpg&amp;q=85" alt="Wraps com recheio de atum e folhas de alface" loading="lazy" width="800" height="600">
               <span class="badge">Baixo Carbo</span>
+              <button type="button" class="fav-btn" aria-pressed="false" aria-label="Salvar nos favoritos" data-testid="fav-btn-4">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.2 3 4.5 6.7 4.5c2 0 3.6 1.1 4.6 2.6a5.4 5.4 0 0 1 4.6-2.6c3.7 0 5.8 3.7 4.3 7.2C19.5 16.4 12 21 12 21z"/></svg>
+              </button>
             </div>
             <div class="card-body">
               <h3 id="r4-titulo" class="card-title">Wrap de alface com atum</h3>
@@ -297,6 +347,7 @@
               <ul class="macros" aria-label="Macronutrientes">
                 <li class="macro"><span aria-hidden="true">🔥</span><strong>240</strong> kcal</li>
                 <li class="macro"><span aria-hidden="true">💪</span><strong>24</strong> g de proteína</li>
+                <li class="macro"><span aria-hidden="true">⏱</span><strong>10</strong> min</li>
               </ul>
               <details class="card-more" data-testid="recipe-details-4">
                 <summary>Ver receita
@@ -321,10 +372,13 @@
           </article>
 
           <!-- Card 5 -->
-          <article class="card" data-cat="snack" data-tags="snack lanche rápido pré-treino pretreino energia fruta amendoim canela prático barato" data-testid="recipe-card-5" aria-labelledby="r5-titulo">
+          <article class="card" data-cat="snack" data-tags="snack lanche rápido pré-treino pretreino energia fruta amendoim canela prático barato" data-id="r5" data-time="2" data-testid="recipe-card-5" aria-labelledby="r5-titulo">
             <div class="card-media">
               <img src="https://images.pexels.com/photos/7936712/pexels-photo-7936712.jpeg?auto=compress&amp;cs=tinysrgb&amp;dpr=2&amp;h=650&amp;w=940" alt="Banana em rodelas sendo preparada com pasta de amendoim" loading="lazy" width="800" height="600">
               <span class="badge">Snack Rápido</span>
+              <button type="button" class="fav-btn" aria-pressed="false" aria-label="Salvar nos favoritos" data-testid="fav-btn-5">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.2 3 4.5 6.7 4.5c2 0 3.6 1.1 4.6 2.6a5.4 5.4 0 0 1 4.6-2.6c3.7 0 5.8 3.7 4.3 7.2C19.5 16.4 12 21 12 21z"/></svg>
+              </button>
             </div>
             <div class="card-body">
               <h3 id="r5-titulo" class="card-title">Banana com pasta de amendoim</h3>
@@ -332,6 +386,7 @@
               <ul class="macros" aria-label="Macronutrientes">
                 <li class="macro"><span aria-hidden="true">🔥</span><strong>190</strong> kcal</li>
                 <li class="macro"><span aria-hidden="true">💪</span><strong>6</strong> g de proteína</li>
+                <li class="macro"><span aria-hidden="true">⏱</span><strong>2</strong> min</li>
               </ul>
               <details class="card-more" data-testid="recipe-details-5">
                 <summary>Ver receita
@@ -355,10 +410,13 @@
           </article>
 
           <!-- Card 6 -->
-          <article class="card" data-cat="snack" data-tags="snack lanche rápido café da manhã iogurte granola aveia mel energia prático overnight" data-testid="recipe-card-6" aria-labelledby="r6-titulo">
+          <article class="card" data-cat="snack" data-tags="snack lanche rápido café da manhã iogurte granola aveia mel energia prático overnight" data-id="r6" data-time="10" data-testid="recipe-card-6" aria-labelledby="r6-titulo">
             <div class="card-media">
               <img src="https://images.unsplash.com/photo-1552320764-9fc870798a3f?crop=entropy&amp;cs=srgb&amp;fm=jpg&amp;q=85" alt="Copinho de iogurte com granola e frutas" loading="lazy" width="800" height="600">
               <span class="badge">Snack Rápido</span>
+              <button type="button" class="fav-btn" aria-pressed="false" aria-label="Salvar nos favoritos" data-testid="fav-btn-6">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.2 3 4.5 6.7 4.5c2 0 3.6 1.1 4.6 2.6a5.4 5.4 0 0 1 4.6-2.6c3.7 0 5.8 3.7 4.3 7.2C19.5 16.4 12 21 12 21z"/></svg>
+              </button>
             </div>
             <div class="card-body">
               <h3 id="r6-titulo" class="card-title">Copinho de iogurte com aveia</h3>
@@ -366,6 +424,7 @@
               <ul class="macros" aria-label="Macronutrientes">
                 <li class="macro"><span aria-hidden="true">🔥</span><strong>160</strong> kcal</li>
                 <li class="macro"><span aria-hidden="true">💪</span><strong>12</strong> g de proteína</li>
+                <li class="macro"><span aria-hidden="true">⏱</span><strong>10</strong> min</li>
               </ul>
               <details class="card-more" data-testid="recipe-details-6">
                 <summary>Ver receita
@@ -389,10 +448,13 @@
           </article>
 
           <!-- Card 7 -->
-          <article class="card" data-cat="doce" data-tags="doce sobremesa chocolate cacau brownie bolo sem açúcar sem farinha forno banana aveia" data-testid="recipe-card-7" aria-labelledby="r7-titulo">
+          <article class="card" data-cat="doce" data-tags="doce sobremesa chocolate cacau brownie bolo sem açúcar sem farinha forno banana aveia" data-id="r7" data-time="25" data-testid="recipe-card-7" aria-labelledby="r7-titulo">
             <div class="card-media">
               <img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?crop=entropy&amp;cs=srgb&amp;fm=jpg&amp;q=85" alt="Brownie de chocolate sendo finalizado com calda" loading="lazy" width="800" height="600">
               <span class="badge">Doce Fit</span>
+              <button type="button" class="fav-btn" aria-pressed="false" aria-label="Salvar nos favoritos" data-testid="fav-btn-7">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.2 3 4.5 6.7 4.5c2 0 3.6 1.1 4.6 2.6a5.4 5.4 0 0 1 4.6-2.6c3.7 0 5.8 3.7 4.3 7.2C19.5 16.4 12 21 12 21z"/></svg>
+              </button>
             </div>
             <div class="card-body">
               <h3 id="r7-titulo" class="card-title">Brownie fit de banana com cacau</h3>
@@ -400,6 +462,7 @@
               <ul class="macros" aria-label="Macronutrientes">
                 <li class="macro"><span aria-hidden="true">🔥</span><strong>150</strong> kcal</li>
                 <li class="macro"><span aria-hidden="true">💪</span><strong>5</strong> g de proteína</li>
+                <li class="macro"><span aria-hidden="true">⏱</span><strong>25</strong> min</li>
               </ul>
               <details class="card-more" data-testid="recipe-details-7">
                 <summary>Ver receita
@@ -423,10 +486,13 @@
           </article>
 
           <!-- Card 8 -->
-          <article class="card" data-cat="doce" data-tags="doce sobremesa chocolate cacau bolo de caneca mugcake microondas micro-ondas rápido 90 segundos ovo aveia" data-testid="recipe-card-8" aria-labelledby="r8-titulo">
+          <article class="card" data-cat="doce" data-tags="doce sobremesa chocolate cacau bolo de caneca mugcake microondas micro-ondas rápido 90 segundos ovo aveia" data-id="r8" data-time="3" data-testid="recipe-card-8" aria-labelledby="r8-titulo">
             <div class="card-media">
               <img src="https://images.unsplash.com/photo-1550502385-569f695037c5?crop=entropy&amp;cs=srgb&amp;fm=jpg&amp;q=85" alt="Bolo de caneca de chocolate ao lado de uma caneca" loading="lazy" width="800" height="600">
               <span class="badge">Doce Fit</span>
+              <button type="button" class="fav-btn" aria-pressed="false" aria-label="Salvar nos favoritos" data-testid="fav-btn-8">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.2 3 4.5 6.7 4.5c2 0 3.6 1.1 4.6 2.6a5.4 5.4 0 0 1 4.6-2.6c3.7 0 5.8 3.7 4.3 7.2C19.5 16.4 12 21 12 21z"/></svg>
+              </button>
             </div>
             <div class="card-body">
               <h3 id="r8-titulo" class="card-title">Mug cake de micro-ondas</h3>
@@ -434,6 +500,7 @@
               <ul class="macros" aria-label="Macronutrientes">
                 <li class="macro"><span aria-hidden="true">🔥</span><strong>210</strong> kcal</li>
                 <li class="macro"><span aria-hidden="true">💪</span><strong>9</strong> g de proteína</li>
+                <li class="macro"><span aria-hidden="true">⏱</span><strong>3</strong> min</li>
               </ul>
               <details class="card-more" data-testid="recipe-details-8">
                 <summary>Ver receita
@@ -460,8 +527,8 @@
 
         <div class="no-results" role="status" data-testid="search-no-results">
           <p class="no-results-title">Nenhuma receita encontrada para “<strong></strong>”.</p>
-          <p>Tente outro ingrediente (frango, aveia, ovo, banana) ou um objetivo (proteína, low carb, doce).</p>
-          <button type="button" class="clear-search" data-testid="search-clear-empty">Limpar busca</button>
+          <p class="no-results-hint">Tente outro ingrediente (frango, aveia, ovo, banana) ou um objetivo (proteína, low carb, doce).</p>
+          <button type="button" class="clear-search" data-testid="search-clear-empty">Limpar filtros</button>
         </div>
       </div>
     </section>

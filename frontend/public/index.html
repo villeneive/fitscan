@@ -1,113 +1,280 @@
-<!doctype html>
-<html lang="en">
-    <head>
-        <meta charset="utf-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <meta name="theme-color" content="#000000" />
-        <meta name="description" content="A product of emergent.sh" />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600&display=swap" rel="stylesheet" />
-        <!--
-        manifest.json provides metadata used when your web app is installed on a
-        user's mobile device or desktop. See https://developers.google.com/web/fundamentals/web-app-manifest/
-        -->
-        <!--
-        Notice the use of %PUBLIC_URL% in the tags above.
-        It will be replaced with the URL of the `public` folder during the build.
-        Only files inside the `public` folder can be referenced from the HTML.
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FitScan — Scanner de Pratos com IA</title>
+  <meta name="description" content="Fotografe seu prato e descubra calorias, proteínas, carboidratos e dicas fitness em segundos. Scanner nutricional com IA, gratuito e sem cadastro.">
+  <meta name="theme-color" content="#0076FF">
+  <meta property="og:title" content="FitScan — Scanner de Pratos com IA">
+  <meta property="og:description" content="Fotografe o prato, receba os macros e dicas de quem treina. 100% gratuito.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Orbitron:wght@700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="receitas.css">
+  <link rel="stylesheet" href="scanner.css">
+  <script>window.addEventListener("error",function(e){if(e.error instanceof DOMException&&e.error.name==="DataCloneError"&&e.message&&e.message.includes("PerformanceServerTiming")){e.stopImmediatePropagation();e.preventDefault()}},true);</script>
+  <script src="https://assets.emergent.sh/scripts/emergent-main.js"></script>
+</head>
+<body id="top">
 
-        Unlike "/favicon.ico" or "favicon.ico", "%PUBLIC_URL%/favicon.ico" will
-        work correctly both with client-side routing and a non-root public URL.
-        Learn how to configure a non-root public URL by running `npm run build`.
-        -->
-        <title>Emergent | Fullstack App</title>
-        <script>window.addEventListener("error",function(e){if(e.error instanceof DOMException&&e.error.name==="DataCloneError"&&e.message&&e.message.includes("PerformanceServerTiming")){e.stopImmediatePropagation();e.preventDefault()}},true);</script>
-        <script src="https://assets.emergent.sh/scripts/emergent-main.js"></script>
-    </head>
-    <body>
-        <noscript>You need to enable JavaScript to run this app.</noscript>
-        <div id="root"></div>
-        <!--
-      This HTML file is a template.
-      If you open it directly in the browser, you will see an empty page.
+  <a class="skip-link" href="#conteudo" data-testid="skip-link">Pular para o conteúdo</a>
 
-      You can add webfonts, meta tags, or analytics to this file.
-      The build step will place the bundled scripts into the <body> tag.
+  <!-- ===== Cabeçalho ===== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo" data-testid="logo-link">Fit<span class="logo-scan">Scan</span></a>
 
-      To begin the development, run `npm start` or `yarn start`.
-      To create a production bundle, use `npm run build` or `yarn build`.
-    -->
-        <script>
-            !(function (t, e) {
-                var o, n, p, r;
-                e.__SV ||
-                    ((window.posthog = e),
-                    (e._i = []),
-                    (e.init = function (i, s, a) {
-                        function g(t, e) {
-                            var o = e.split(".");
-                            2 == o.length && ((t = t[o[0]]), (e = o[1])),
-                                (t[e] = function () {
-                                    t.push(
-                                        [e].concat(
-                                            Array.prototype.slice.call(
-                                                arguments,
-                                                0,
-                                            ),
-                                        ),
-                                    );
-                                });
-                        }
-                        ((p = t.createElement("script")).type =
-                            "text/javascript"),
-                            (p.crossOrigin = "anonymous"),
-                            (p.async = !0),
-                            (p.src =
-                                s.api_host.replace(
-                                    ".i.posthog.com",
-                                    "-assets.i.posthog.com",
-                                ) + "/static/array.js"),
-                            (r =
-                                t.getElementsByTagName(
-                                    "script",
-                                )[0]).parentNode.insertBefore(p, r);
-                        var u = e;
-                        for (
-                            void 0 !== a ? (u = e[a] = []) : (a = "posthog"),
-                                u.people = u.people || [],
-                                u.toString = function (t) {
-                                    var e = "posthog";
-                                    return (
-                                        "posthog" !== a && (e += "." + a),
-                                        t || (e += " (stub)"),
-                                        e
-                                    );
-                                },
-                                u.people.toString = function () {
-                                    return u.toString(1) + ".people (stub)";
-                                },
-                                o =
-                                    "init me ws ys ps bs capture je Di ks register register_once register_for_session unregister unregister_for_session Ps getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSurveysLoaded onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey canRenderSurveyAsync identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty Es $s createPersonProfile Is opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing Ss debug xs getPageViewId captureTraceFeedback captureTraceMetric".split(
-                                        " ",
-                                    ),
-                                n = 0;
-                            n < o.length;
-                            n++
-                        )
-                            g(u, o[n]);
-                        e._i.push([i, s, a]);
-                    }),
-                    (e.__SV = 1));
-            })(document, window.posthog || []);
-            posthog.init("phc_DbsPb39SRc8z3EiQ6Dhj6ikv4H4rTKcht9d4sZSesceP", {
-                api_host: "https://ap.emergent.sh",
-                person_profiles: "identified_only", // or 'always' to create profiles for anonymous users as well,
-                session_recording: {
-                    recordCrossOriginIframes: true,
-                    capturePerformance: false,
-                },
-            });
-        </script>
-    </body>
+      <input type="checkbox" id="nav-toggle" class="sr-only" aria-label="Abrir menu de navegação" aria-controls="menu-principal">
+      <label class="nav-toggle-label" for="nav-toggle" data-testid="nav-toggle">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="sr-only">Abrir menu</span>
+      </label>
+
+      <nav class="site-nav" id="menu-principal" aria-label="Navegação principal">
+        <ul>
+          <li><a href="index.html" aria-current="page" data-testid="nav-link-scanner">Scanner com IA</a></li>
+          <li><a href="receitas.html" data-testid="nav-link-receitas">Guia de Receitas</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+
+    <!-- ===== Hero + Scanner ===== -->
+    <section class="hero hero-scanner" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow fade-up">Scanner nutricional • IA Gemini</p>
+
+          <h1 id="hero-title" class="hero-title" data-testid="hero-title">
+            <span class="reveal"><span class="delay-1">Fotografe o prato.</span></span>
+            <span class="reveal"><span class="delay-2"><span class="accent">Descubra</span> os macros.</span></span>
+          </h1>
+
+          <p class="hero-sub fade-up delay-4">
+            Envie a foto de qualquer refeição e o FitScan estima calorias, proteínas,
+            carboidratos e gorduras, dá uma nota fit e sugere trocas inteligentes —
+            de graça, sem cadastro e direto do navegador.
+          </p>
+
+          <ul class="trust fade-up delay-5">
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0076FF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5.5 5.5L20 6.5"></path></svg>
+              Resultado em segundos
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0076FF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5.5 5.5L20 6.5"></path></svg>
+              Sua foto não é armazenada
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0076FF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5.5 5.5L20 6.5"></path></svg>
+              Funciona pelo celular
+            </li>
+          </ul>
+
+          <ol class="steps fade-up delay-6" aria-label="Como funciona">
+            <li><span class="step-n">1</span><div><strong>Envie ou fotografe</strong><span>JPG, PNG ou WEBP até 6 MB.</span></div></li>
+            <li><span class="step-n">2</span><div><strong>A IA escaneia</strong><span>Identifica alimentos e porções.</span></div></li>
+            <li><span class="step-n">3</span><div><strong>Receba os macros</strong><span>Com dicas e receitas parecidas.</span></div></li>
+          </ol>
+        </div>
+
+        <div class="hero-visual fade-up delay-4">
+          <div class="scanner" data-state="idle" data-testid="scanner-widget">
+
+            <!-- Área de upload -->
+            <label class="dropzone" for="foto" data-testid="scanner-dropzone">
+              <input type="file" id="foto" accept="image/jpeg,image/png,image/webp" capture="environment" class="sr-only" data-testid="scanner-file-input">
+              <span class="drop-icon" aria-hidden="true">
+                <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h3l2-3h6l2 3h3v12H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
+              </span>
+              <strong>Toque para fotografar ou escolher uma imagem</strong>
+              <span class="drop-hint">…ou arraste e solte o arquivo aqui</span>
+              <span class="drop-formats">JPG • PNG • WEBP</span>
+            </label>
+
+            <!-- Pré-visualização com moldura de scan -->
+            <figure class="preview" hidden>
+              <div class="scan-frame">
+                <img id="preview-img" alt="Pré-visualização do prato enviado" data-testid="scanner-preview-img">
+                <i class="c1" aria-hidden="true"></i>
+                <i class="c2" aria-hidden="true"></i>
+                <i class="c3" aria-hidden="true"></i>
+                <i class="c4" aria-hidden="true"></i>
+                <span class="scan-line" aria-hidden="true"></span>
+                <span class="scan-status" aria-live="polite" data-testid="scanner-status"></span>
+              </div>
+              <figcaption class="preview-actions">
+                <button type="button" class="btn-primary" id="analisar" data-testid="scanner-analyze-btn">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M4 12h16"/></svg>
+                  Analisar prato
+                </button>
+                <button type="button" class="btn-ghost" id="trocar" data-testid="scanner-change-btn">Trocar foto</button>
+              </figcaption>
+            </figure>
+
+            <p class="scan-error" role="alert" hidden data-testid="scanner-error"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Resultado ===== -->
+    <section class="result" id="resultado" aria-labelledby="resultado-titulo" hidden data-testid="scanner-result">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="kicker">Resultado da análise</p>
+            <h2 id="resultado-titulo" class="section-title" data-testid="result-dish-name">—</h2>
+            <p class="section-sub" data-testid="result-portion"></p>
+          </div>
+          <div class="result-meta">
+            <span class="conf-chip" data-testid="result-confidence"></span>
+            <button type="button" class="btn-ghost" id="novo-scan" data-testid="scanner-new-btn">Analisar outro prato</button>
+          </div>
+        </div>
+
+        <div class="result-grid">
+          <div class="macro-cards">
+            <article class="macro-card macro-kcal">
+              <span class="macro-label">Calorias</span>
+              <strong data-testid="result-calories">0</strong>
+              <span class="macro-unit">kcal</span>
+            </article>
+            <article class="macro-card">
+              <span class="macro-label">Proteína</span>
+              <strong data-testid="result-protein">0</strong>
+              <span class="macro-unit">g</span>
+              <span class="macro-bar"><i data-bar="protein"></i></span>
+            </article>
+            <article class="macro-card">
+              <span class="macro-label">Carboidratos</span>
+              <strong data-testid="result-carbs">0</strong>
+              <span class="macro-unit">g</span>
+              <span class="macro-bar"><i data-bar="carbs"></i></span>
+            </article>
+            <article class="macro-card">
+              <span class="macro-label">Gorduras</span>
+              <strong data-testid="result-fat">0</strong>
+              <span class="macro-unit">g</span>
+              <span class="macro-bar"><i data-bar="fat"></i></span>
+            </article>
+            <article class="macro-card">
+              <span class="macro-label">Fibras</span>
+              <strong data-testid="result-fiber">0</strong>
+              <span class="macro-unit">g</span>
+            </article>
+          </div>
+
+          <aside class="fit-score" aria-label="Nota fit">
+            <svg viewBox="0 0 120 120" class="ring" aria-hidden="true">
+              <circle cx="60" cy="60" r="52" class="ring-bg"></circle>
+              <circle cx="60" cy="60" r="52" class="ring-fg" id="ring-fg"></circle>
+            </svg>
+            <div class="fit-score-text">
+              <strong data-testid="result-fit-score">0</strong><span>/10</span>
+              <p>Nota fit</p>
+            </div>
+          </aside>
+        </div>
+
+        <div class="result-cols">
+          <div class="result-block">
+            <h3>Alimentos identificados</h3>
+            <ul class="items-list" data-testid="result-items"></ul>
+            <ul class="tags-list" data-testid="result-tags"></ul>
+          </div>
+          <div class="result-block">
+            <h3>Dicas de quem treina</h3>
+            <ul class="tips-list" data-testid="result-tips"></ul>
+            <a class="btn-primary btn-link" id="ver-receitas" href="receitas.html" data-testid="result-recipes-link">
+              Ver receitas parecidas
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <p class="disclaimer">Estimativa gerada por IA a partir da imagem — valores aproximados, não substituem orientação de nutricionista.</p>
+      </div>
+    </section>
+
+    <!-- ===== Marquee editorial ===== -->
+    <div class="marquee-wrap" aria-hidden="true">
+      <div class="marquee-band">
+      <div class="marquee-track">
+        <ul class="marquee-list">
+          <li>Calorias</li>
+          <li>Proteínas</li>
+          <li>Carboidratos</li>
+          <li>Nota Fit</li>
+          <li>100% Gratuito</li>
+          <li>Sem Cadastro</li>
+          <li>Feito para quem treina</li>
+        </ul>
+        <ul class="marquee-list">
+          <li>Calorias</li>
+          <li>Proteínas</li>
+          <li>Carboidratos</li>
+          <li>Nota Fit</li>
+          <li>100% Gratuito</li>
+          <li>Sem Cadastro</li>
+          <li>Feito para quem treina</li>
+        </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== Ponte para as receitas ===== -->
+    <section class="bridge" aria-labelledby="bridge-titulo">
+      <div class="container bridge-inner">
+        <div>
+          <p class="kicker">Depois do scan</p>
+          <h2 id="bridge-titulo" class="section-title">Faltou proteína? A gente tem receita.</h2>
+          <p class="section-sub">Receitas hiperproteicas, low carb, snacks e doces fit com busca inteligente e filtros por macros — para fechar o dia no objetivo.</p>
+        </div>
+        <a class="btn-primary btn-link" href="receitas.html" data-testid="bridge-recipes-link">Abrir o Guia de Receitas</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Rodapé ===== -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo" data-testid="footer-logo-link">Fit<span class="logo-scan">Scan</span></a>
+        <p class="footer-about">Scanner nutricional e guia de receitas criados para tornar a alimentação de quem treina mais acessível, econômica e possível no dia a dia.</p>
+        <p class="autoral">Projeto acadêmico desenvolvido por [Seu Nome] — [Instituição de ensino].</p>
+      </div>
+
+      <nav class="footer-col" aria-label="Links rápidos do rodapé">
+        <h3>Navegação</h3>
+        <ul class="footer-links">
+          <li><a href="index.html" data-testid="footer-link-scanner">Scanner com IA</a></li>
+          <li><a href="receitas.html" data-testid="footer-link-receitas">Guia de Receitas</a></li>
+          <li><a href="#top" data-testid="footer-link-topo">Voltar ao topo</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer-col">
+        <h3>Nosso propósito</h3>
+        <p>Acreditamos que comer bem não deveria ser privilégio. Por isso, o FitScan é e sempre será 100% gratuito para a comunidade fitness.</p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <p>© 2026 FitScan — Projeto acadêmico, sem fins lucrativos.</p>
+        <a class="to-top" href="#top" data-testid="to-top-link">Voltar ao topo ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="scanner.js" defer></script>
+</body>
 </html>

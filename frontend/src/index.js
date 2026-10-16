@@ -1,23 +1,9 @@
-import React from "react";
-import ReactDOM from "react-dom/client";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import "@/index.css";
-import App from "@/App";
-
-const queryClient = new QueryClient({
-  defaultOptions: {
-    queries: {
-      staleTime: 60_000,
-      refetchOnWindowFocus: false,
-    },
-  },
-});
-
-const root = ReactDOM.createRoot(document.getElementById("root"));
-root.render(
-  <React.StrictMode>
-    <QueryClientProvider client={queryClient}>
-      <App />
-    </QueryClientProvider>
-  </React.StrictMode>,
-);
+/*
+ * As páginas do FitScan (index.html, receitas.html) são HTML/CSS/JS estáticos em /public.
+ * O bundle React (e seu CSS global) só é carregado se a página tiver um #root,
+ * evitando que o Tailwind/shadcn sobrescreva as variáveis de design das páginas estáticas.
+ */
+const rootEl = document.getElementById("root");
+if (rootEl) {
+  import("@/bootstrap").then(({ mount }) => mount(rootEl));
+}

@@ -9,6 +9,7 @@ from pydantic import BaseModel, Field, ConfigDict
 from typing import List
 import uuid
 from datetime import datetime, timezone
+from scanner import make_router
 
 
 ROOT_DIR = Path(__file__).parent
@@ -68,6 +69,7 @@ async def get_status_checks():
 
 # Include the router in the main app
 app.include_router(api_router)
+app.include_router(make_router(db))
 
 app.add_middleware(
     CORSMiddleware,
