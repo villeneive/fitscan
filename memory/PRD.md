@@ -35,7 +35,15 @@ skip-link, aria-current, aria-live no status do filtro, roles/labels, foco visí
 - Menu hambúrguer abre/fecha (visibility toggled).
 - Screenshots 1440×900 e 390×844: sem overflow (0px), layout íntegro.
 
+## Implementado (2026-10-16) — Busca inteligente
+- `/app/frontend/public/receitas.js` (vanilla, `defer`): índice construído a partir dos próprios cards (título, badge, descrição, ingredientes + `data-tags` de sinônimos/intenções por card).
+- Tolerância a erros: distância de Levenshtein (≤1 para 4–5 letras, ≤2 para 6+), busca por prefixo (consulta incompleta: "avei" → aveia), comparação com prefixo do token (typo + incompleto).
+- Anti-falso-positivo: termo com match exato/prefixo em alguma receita não aceita fuzzy.
+- Intenção: mapa de categorias (proteína → Hiperproteicas, low carb/emagrecer → Baixo Carbo, lanche/rápido/pré-treino → Snacks, doce/chocolate → Doces) gera sugestão "Ver todas: <categoria>" que marca o rádio do filtro CSS.
+- Dropdown de sugestões (combobox/listbox ARIA, setas/Enter/Esc, mouse), "Buscas populares" com campo vazio, destaque `<mark>` do termo, estado vazio com dicas.
+- Resultados: cards filtrados (`.is-hidden`) e ordenados por relevância (`order`), status "N receitas encontradas para “x” (corrigido de “y”)" + botão Limpar, bloco "Nenhuma receita encontrada". Funciona em conjunto com o filtro de categoria (interseção). Submit corrige o termo no campo e rola até #receitas; escolher receita rola até o card e destaca.
+- CSS: `.hero-actions` com z-index para o dropdown sobrepor os chips; hero sem `overflow: clip`.
+
 ## Backlog (não pedido / próximo)
 - Página index.html (Scanner com IA) no mesmo design system.
-- Busca funcional (hoje visual, conforme escopo "sem scripts").
 - placeholders do rodapé ([Seu Nome], [Instituição]) a preencher pelo usuário.

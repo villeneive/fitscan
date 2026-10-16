@@ -64,13 +64,14 @@
           <div class="hero-actions fade-up delay-5">
             <form class="search-form" role="search" action="#" method="get" data-testid="hero-search-form">
               <label class="sr-only" for="busca">Buscar receitas por ingrediente ou nome</label>
-              <input type="search" id="busca" name="q" placeholder="Busque: frango, aveia, mug cake…" data-testid="hero-search-input">
+              <input type="search" id="busca" name="q" placeholder="Busque: frango, aveia, mug cake…" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="busca-sugestoes" data-testid="hero-search-input">
               <button type="submit" class="search-btn" aria-label="Buscar" data-testid="hero-search-submit">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
                   <circle cx="11" cy="11" r="7"></circle>
                   <path d="m20 20-3.8-3.8"></path>
                 </svg>
               </button>
+              <ul class="search-suggest" id="busca-sugestoes" role="listbox" aria-label="Sugestões de busca" data-open="false" data-testid="search-suggestions"></ul>
             </form>
             <a class="link-arrow" href="#receitas" data-testid="hero-cta-anchor">Explorar receitas <span class="arrow">↓</span></a>
           </div>
@@ -170,12 +171,13 @@
           <span class="s s-carbo">Mostrando 2 receitas baixo carbo.</span>
           <span class="s s-snack">Mostrando 2 snacks rápidos.</span>
           <span class="s s-doce">Mostrando 2 doces fit.</span>
+          <span class="s s-busca" data-testid="search-status"></span>
         </p>
 
         <div class="grid" data-testid="recipes-grid">
 
           <!-- Card 1 -->
-          <article class="card" data-cat="hiper" data-testid="recipe-card-1" aria-labelledby="r1-titulo">
+          <article class="card" data-cat="hiper" data-tags="almoço marmita pós-treino jantar iogurte brócolis galinha peito proteína massa muscular hipertrofia" data-testid="recipe-card-1" aria-labelledby="r1-titulo">
             <div class="card-media">
               <img src="https://images.unsplash.com/photo-1579619002916-88cd4c81a70c?crop=entropy&amp;cs=srgb&amp;fm=jpg&amp;q=85" alt="Tigela com frango grelhado, arroz e folhas verdes" loading="lazy" width="800" height="600">
               <span class="badge">Hiperproteica</span>
@@ -213,7 +215,7 @@
           </article>
 
           <!-- Card 2 -->
-          <article class="card" data-cat="hiper" data-testid="recipe-card-2" aria-labelledby="r2-titulo">
+          <article class="card" data-cat="hiper" data-tags="omelete ovos clara jantar café da manhã barato forno espinafre queijo proteína massa muscular hipertrofia" data-testid="recipe-card-2" aria-labelledby="r2-titulo">
             <div class="card-media">
               <img src="https://images.unsplash.com/photo-1677844592730-ce9c936d8f1a?crop=entropy&amp;cs=srgb&amp;fm=jpg&amp;q=85" alt="Omelete com folhas verdes em prato branco" loading="lazy" width="800" height="600">
               <span class="badge">Hiperproteica</span>
@@ -248,7 +250,7 @@
           </article>
 
           <!-- Card 3 -->
-          <article class="card" data-cat="carbo" data-testid="recipe-card-3" aria-labelledby="r3-titulo">
+          <article class="card" data-cat="carbo" data-tags="salada legumes vegetais carne moída patinho jantar leve low carb lowcarb emagrecer dieta keto cetogênica" data-testid="recipe-card-3" aria-labelledby="r3-titulo">
             <div class="card-media">
               <img src="https://images.unsplash.com/photo-1632370360608-6d7f2a012dc7?crop=entropy&amp;cs=srgb&amp;fm=jpg&amp;q=85" alt="Salada de abobrinha, espinafre e queijo" loading="lazy" width="800" height="600">
               <span class="badge">Baixo Carbo</span>
@@ -284,7 +286,7 @@
           </article>
 
           <!-- Card 4 -->
-          <article class="card" data-cat="carbo" data-testid="recipe-card-4" aria-labelledby="r4-titulo">
+          <article class="card" data-cat="carbo" data-tags="wrap sanduíche peixe atum lanche marmita leve low carb lowcarb emagrecer dieta sem pão" data-testid="recipe-card-4" aria-labelledby="r4-titulo">
             <div class="card-media">
               <img src="https://images.unsplash.com/photo-1666819615040-eff5e52c778a?crop=entropy&amp;cs=srgb&amp;fm=jpg&amp;q=85" alt="Wraps com recheio de atum e folhas de alface" loading="lazy" width="800" height="600">
               <span class="badge">Baixo Carbo</span>
@@ -319,7 +321,7 @@
           </article>
 
           <!-- Card 5 -->
-          <article class="card" data-cat="snack" data-testid="recipe-card-5" aria-labelledby="r5-titulo">
+          <article class="card" data-cat="snack" data-tags="snack lanche rápido pré-treino pretreino energia fruta amendoim canela prático barato" data-testid="recipe-card-5" aria-labelledby="r5-titulo">
             <div class="card-media">
               <img src="https://images.pexels.com/photos/7936712/pexels-photo-7936712.jpeg?auto=compress&amp;cs=tinysrgb&amp;dpr=2&amp;h=650&amp;w=940" alt="Banana em rodelas sendo preparada com pasta de amendoim" loading="lazy" width="800" height="600">
               <span class="badge">Snack Rápido</span>
@@ -353,7 +355,7 @@
           </article>
 
           <!-- Card 6 -->
-          <article class="card" data-cat="snack" data-testid="recipe-card-6" aria-labelledby="r6-titulo">
+          <article class="card" data-cat="snack" data-tags="snack lanche rápido café da manhã iogurte granola aveia mel energia prático overnight" data-testid="recipe-card-6" aria-labelledby="r6-titulo">
             <div class="card-media">
               <img src="https://images.unsplash.com/photo-1552320764-9fc870798a3f?crop=entropy&amp;cs=srgb&amp;fm=jpg&amp;q=85" alt="Copinho de iogurte com granola e frutas" loading="lazy" width="800" height="600">
               <span class="badge">Snack Rápido</span>
@@ -387,7 +389,7 @@
           </article>
 
           <!-- Card 7 -->
-          <article class="card" data-cat="doce" data-testid="recipe-card-7" aria-labelledby="r7-titulo">
+          <article class="card" data-cat="doce" data-tags="doce sobremesa chocolate cacau brownie bolo sem açúcar sem farinha forno banana aveia" data-testid="recipe-card-7" aria-labelledby="r7-titulo">
             <div class="card-media">
               <img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?crop=entropy&amp;cs=srgb&amp;fm=jpg&amp;q=85" alt="Brownie de chocolate sendo finalizado com calda" loading="lazy" width="800" height="600">
               <span class="badge">Doce Fit</span>
@@ -421,7 +423,7 @@
           </article>
 
           <!-- Card 8 -->
-          <article class="card" data-cat="doce" data-testid="recipe-card-8" aria-labelledby="r8-titulo">
+          <article class="card" data-cat="doce" data-tags="doce sobremesa chocolate cacau bolo de caneca mugcake microondas micro-ondas rápido 90 segundos ovo aveia" data-testid="recipe-card-8" aria-labelledby="r8-titulo">
             <div class="card-media">
               <img src="https://images.unsplash.com/photo-1550502385-569f695037c5?crop=entropy&amp;cs=srgb&amp;fm=jpg&amp;q=85" alt="Bolo de caneca de chocolate ao lado de uma caneca" loading="lazy" width="800" height="600">
               <span class="badge">Doce Fit</span>
@@ -454,6 +456,12 @@
             </div>
           </article>
 
+        </div>
+
+        <div class="no-results" role="status" data-testid="search-no-results">
+          <p class="no-results-title">Nenhuma receita encontrada para “<strong></strong>”.</p>
+          <p>Tente outro ingrediente (frango, aveia, ovo, banana) ou um objetivo (proteína, low carb, doce).</p>
+          <button type="button" class="clear-search" data-testid="search-clear-empty">Limpar busca</button>
         </div>
       </div>
     </section>
@@ -492,5 +500,6 @@
     </div>
   </footer>
 
+  <script src="receitas.js" defer></script>
 </body>
 </html>
